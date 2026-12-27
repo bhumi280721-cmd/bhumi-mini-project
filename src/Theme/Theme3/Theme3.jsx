@@ -10,11 +10,12 @@ import "./theme3.css";
 import ResumeContext from "../../Context/ResumeContext";
 
 const Theme3 = (props) => {
-  const { componentRef, themeData } = props;
+  const { componentRef, themeData, accentColor: propColor } = props;
   const { name, address, phone, email, profile, summary, skill } =
     themeData.personalData;
 
-  const { checkProj, checkWork, checkAward } = useContext(ResumeContext);
+  const { checkProj, checkWork, checkAward, accentColor: ctxColor } = useContext(ResumeContext);
+  const color = propColor || ctxColor || "#9b2c2c";
   const { projectTitles, projectDesc } = themeData.projectData;
   const { educationTitles, educationDesc } = themeData.educationData;
   const { workTitles, workDesc } = themeData.workData;
@@ -31,7 +32,7 @@ const Theme3 = (props) => {
             <Heading
               as="h2"
               size="2xl"
-              color="red.800"
+              color={color}
               className="mb-2"
               fontFamily="serif"
             >
@@ -64,7 +65,7 @@ const Theme3 = (props) => {
         <section className="bottom-part d-flex mt-3">
           <section className="sections">
             <Box display={"flex"} className="w-full my-4">
-              <Heading as="h3" size="md" minWidth={175} fontFamily="serif">
+              <Heading as="h3" size="md" minWidth={175} fontFamily="serif" color={color}>
                 Summary
               </Heading>
               <Box marginLeft={25}>
@@ -77,7 +78,7 @@ const Theme3 = (props) => {
             <div className="w-100 border m-auto"></div>
 
             <Box display={"flex"} className="w-full my-4">
-              <Heading as="h3" size="md" minWidth={175} fontFamily="serif">
+              <Heading as="h3" size="md" minWidth={175} fontFamily="serif" color={color}>
                 Experience
               </Heading>
               <Box marginLeft={25} width="100%">
@@ -105,7 +106,7 @@ const Theme3 = (props) => {
             <div className="w-100 border m-auto"></div>
 
             <Box display={"flex"} className="w-full my-4">
-              <Heading as="h3" size="md" minWidth={175} fontFamily="serif">
+              <Heading as="h3" size="md" minWidth={175} fontFamily="serif" color={color}>
                 Education
               </Heading>
               <Box marginLeft={25} width="100%">
@@ -135,7 +136,7 @@ const Theme3 = (props) => {
                 {" "}
                 <div className="w-100 border m-auto"></div>
                 <Box display={"flex"} className="w-full my-4">
-                  <Heading as="h3" size="md" minWidth={175} fontFamily="serif">
+                  <Heading as="h3" size="md" minWidth={175} fontFamily="serif" color={color}>
                     Projects
                   </Heading>
                   <Box marginLeft={25} width="100%">
@@ -167,7 +168,7 @@ const Theme3 = (props) => {
             <div className="w-100 border m-auto"></div>
 
             <Box display={"flex"} className="w-full my-4">
-              <Heading as="h3" size="md" minWidth={175} fontFamily="serif">
+              <Heading as="h3" size="md" minWidth={175} fontFamily="serif" color={color}>
                 Skills
               </Heading>
               <Box marginLeft={25} width="100%">
@@ -202,7 +203,7 @@ const Theme3 = (props) => {
             <div className="w-100 border m-auto"></div>
 
 <Box display={"flex"} className="w-full my-4">
-  <Heading as="h3" size="md" minWidth={175} fontFamily="serif">
+  <Heading as="h3" size="md" minWidth={175} fontFamily="serif" color={color}>
     Achievement
   </Heading>
   <Box marginLeft={25} width="100%">

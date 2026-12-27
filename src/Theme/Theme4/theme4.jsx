@@ -1,12 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import {
   FaPhone,
   FaMapMarkerAlt,
   FaEnvelope,
   FaBriefcase,
 } from "react-icons/fa";
+import ResumeContext from "../../Context/ResumeContext";
 
-const Theme4 = ({ componentRef, themeData }) => {
+const Theme4 = ({ componentRef, themeData, accentColor: propColor }) => {
+  const { accentColor: ctxColor } = useContext(ResumeContext);
+  const color = propColor || ctxColor || "#2b6cb0";
   const { personalData, educationData, workData, projectData } = themeData;
   const { name, email, phone, address, summary, skill, profile } = personalData;
 
@@ -24,7 +27,8 @@ const Theme4 = ({ componentRef, themeData }) => {
     >
       <div
         style={{
-          backgroundColor: "#87CEEB",
+          backgroundColor: color,
+          color: "#ffffff",
           padding: "20px",
           boxSizing: "border-box",
         }}
@@ -39,13 +43,11 @@ const Theme4 = ({ componentRef, themeData }) => {
             display: "flex",
             alignItems: "center",
             marginBottom: "8px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
-          <FaEnvelope style={{ marginRight: "8px" }} />
+          <FaEnvelope style={{ marginRight: "8px", flexShrink: 0 }} />
           {email}
         </p>
         <p
@@ -53,13 +55,11 @@ const Theme4 = ({ componentRef, themeData }) => {
             display: "flex",
             alignItems: "center",
             marginBottom: "8px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
-          <FaPhone style={{ marginRight: "8px" }} />
+          <FaPhone style={{ marginRight: "8px", flexShrink: 0 }} />
           {phone}
         </p>
         <p
@@ -67,13 +67,11 @@ const Theme4 = ({ componentRef, themeData }) => {
             display: "flex",
             alignItems: "center",
             marginBottom: "8px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
-          <FaMapMarkerAlt style={{ marginRight: "8px" }} />
+          <FaMapMarkerAlt style={{ marginRight: "8px", flexShrink: 0 }} />
           {address}
         </p>
         <p
@@ -81,37 +79,33 @@ const Theme4 = ({ componentRef, themeData }) => {
             display: "flex",
             alignItems: "center",
             marginBottom: "8px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
-          <FaBriefcase style={{ marginRight: "8px" }} />
+          <FaBriefcase style={{ marginRight: "8px", flexShrink: 0 }} />
           {profile ? profile : "Work Profile"}
         </p>
       </div>
 
       <div
         style={{
-          backgroundColor: "#e6f0fa",
+          backgroundColor: `${color}16`,
           padding: "20px",
           boxSizing: "border-box",
         }}
       >
         <h2
-          style={{ fontSize: "20px", marginTop: "10px", marginBottom: "10px" }}
+          style={{ fontSize: "20px", marginTop: "10px", marginBottom: "10px", color }}
         >
           Professional Summary
         </h2>
         <p
           style={{
-            fontSize: "16px",
+            fontSize: "15px",
             marginBottom: "10px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
-            lineHeight: "1.5",
+            wordBreak: "break-word",
+            lineHeight: "1.55",
           }}
         >
           {summary ? summary : "summary"}
@@ -120,13 +114,13 @@ const Theme4 = ({ componentRef, themeData }) => {
 
       <div
         style={{
-          backgroundColor: "#e6f0fa",
+          backgroundColor: `${color}16`,
           padding: "20px",
           boxSizing: "border-box",
         }}
       >
         <h2
-          style={{ fontSize: "20px", marginTop: "10px", marginBottom: "10px" }}
+          style={{ fontSize: "20px", marginTop: "10px", marginBottom: "10px", color }}
         >
           Skills
         </h2>
@@ -135,30 +129,26 @@ const Theme4 = ({ componentRef, themeData }) => {
             listStyleType: "disc",
             paddingLeft: "20px",
             marginBottom: "20px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
           {skill.split(",").map((item, index) => (
-            <li key={index} style={{ fontSize: "16px", marginBottom: "10px" }}>
+            <li key={index} style={{ fontSize: "15px", marginBottom: "6px" }}>
               {item}
             </li>
           ))}
         </ul>
         <h2
-          style={{ fontSize: "20px", marginTop: "10px", marginBottom: "10px" }}
+          style={{ fontSize: "20px", marginTop: "10px", marginBottom: "10px", color }}
         >
           Education
         </h2>
         <p
           style={{
-            fontSize: "16px",
-            marginBottom: "10px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            fontSize: "15px",
+            marginBottom: "6px",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
@@ -166,11 +156,9 @@ const Theme4 = ({ componentRef, themeData }) => {
         </p>
         <p
           style={{
-            fontSize: "16px",
+            fontSize: "14px",
             marginBottom: "10px",
-            maxWidth: "50%",
-            wordBreak: "keep-all",
-            overflowWrap: "break-word",
+            wordBreak: "break-word",
             lineHeight: "1.5",
           }}
         >
@@ -206,19 +194,18 @@ const Theme4 = ({ componentRef, themeData }) => {
               style={{
                 listStyleType: "disc",
                 paddingLeft: "20px",
-                marginBottom: "20px",
-                maxWidth: "50%",
-                wordBreak: "keep-all",
-                overflowWrap: "break-word",
+                marginBottom: "16px",
+                wordBreak: "break-word",
                 lineHeight: "1.5",
               }}
             >
-              {workData.workDesc[`wDescription${index + 1}`]
+              {(workData.workDesc[`wDescription${index + 1}`] || "")
                 .split(",")
+                .filter(Boolean)
                 .map((desc, idx) => (
                   <li
                     key={idx}
-                    style={{ fontSize: "16px", marginBottom: "10px" }}
+                    style={{ fontSize: "14px", marginBottom: "6px" }}
                   >
                     {desc}
                   </li>
@@ -247,19 +234,18 @@ const Theme4 = ({ componentRef, themeData }) => {
                 style={{
                   listStyleType: "disc",
                   paddingLeft: "20px",
-                  marginBottom: "20px",
-                  maxWidth: "50%",
-                  wordBreak: "keep-all",
-                  overflowWrap: "break-word",
+                  marginBottom: "16px",
+                  wordBreak: "break-word",
                   lineHeight: "1.5",
                 }}
               >
-                {projectData.projectDesc[`pDescription${index + 1}`]
+                {(projectData.projectDesc[`pDescription${index + 1}`] || "")
                   .split(",")
+                  .filter(Boolean)
                   .map((desc, idx) => (
                     <li
                       key={idx}
-                      style={{ fontSize: "16px", marginBottom: "10px" }}
+                      style={{ fontSize: "14px", marginBottom: "6px" }}
                     >
                       {desc}
                     </li>

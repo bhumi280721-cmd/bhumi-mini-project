@@ -4,10 +4,11 @@ import './theme2.css'
 import ResumeContext from '../../Context/ResumeContext';
 
 const Theme2 = (props) => {
-    const { componentRef, themeData } = props;
+    const { componentRef, themeData, accentColor: propColor } = props;
     const { name, address, phone, email, profile, profileImage, summary, skill } = themeData.personalData;
 
-    const { checkProj, checkWork, checkAward } = useContext(ResumeContext)
+    const { checkProj, checkWork, checkAward, accentColor: ctxColor } = useContext(ResumeContext)
+    const color = propColor || ctxColor || '#2b6cb0';
     const { projectTitles, projectDesc } = themeData.projectData;
     const { educationTitles, educationDesc } = themeData.educationData;
     const { workTitles, workDesc } = themeData.workData;
@@ -19,7 +20,7 @@ const Theme2 = (props) => {
             <Box id="theme2">
                 <header id='info' className='text-center m-2 d-flex justify-content-between align-items-center'>
                     <Box className='info-text text-start'>
-                        <Heading as='h2' size='xl' className='mb-2'>
+                        <Heading as='h2' size='xl' className='mb-2' color={color}>
                             {name}
                         </Heading>
                         <Text fontWeight={'500'} fontSize='xl' className='mt-1 mb-2'>
@@ -33,11 +34,11 @@ const Theme2 = (props) => {
                         <Image id='resume-avatar' borderRadius={100} boxSize={'150px'} src={profileImage} alt='Profile Picture' />
                     </Box>
                 </header>
-                <div className="w-100 border border-dark m-auto"></div>
+                <div className="w-100 m-auto" style={{ borderTop: `2px solid ${color}` }}></div>
                 <section className='bottom-part d-flex mt-3'>
                     <section className='partition-1'>
                         <Box>
-                            <Heading fontSize='2xl' className='my-2'>Contact</Heading>
+                            <Heading fontSize='2xl' className='my-2' color={color}>Contact</Heading>
                             <Box className='mt-3'>
                                 <Heading fontSize='md' className='my-2'>Phone</Heading>
                                 <Text fontSize={'sm'}>{phone}</Text>
@@ -48,7 +49,7 @@ const Theme2 = (props) => {
                             </Box>
                         </Box>
                         <Box className='mt-5'>
-                            <Heading fontSize='2xl' className='my-2'>Skills</Heading>
+                            <Heading fontSize='2xl' className='my-2' color={color}>Skills</Heading>
                             <Box className='mt-3'>
                                 {
                                     skill.split(',').map((item, index) => {
@@ -63,12 +64,12 @@ const Theme2 = (props) => {
                         </Box>
                     </section>
 
-                    <div style={{ height: '536px' }} className="border border-dark mx-4"></div>
+                    <div style={{ height: '536px', borderLeft: `2px solid ${color}` }} className="mx-4"></div>
 
                     <section className='partition-2'>
 
                         <Box id='education-area'>
-                            <Heading fontSize='2xl' className='my-2'>Education</Heading>
+                            <Heading fontSize='2xl' className='my-2' color={color}>Education</Heading>
                             {
                                 Object.entries(educationTitles).map((element, index) => {
                                     return (
@@ -94,7 +95,7 @@ const Theme2 = (props) => {
                         {
                             !checkProj &&
                             <Box id='project-area'>
-                                <Heading fontSize='2xl' className='mt-4'>Projects</Heading>
+                                <Heading fontSize='2xl' className='mt-4' color={color}>Projects</Heading>
                                 {
                                     Object.entries(projectTitles).map((element, index) => {
                                         return (
@@ -120,7 +121,7 @@ const Theme2 = (props) => {
                         {
                             !checkWork &&
                             <Box id='experience-area'>
-                                <Heading fontSize='2xl' className='mt-4'>Work Experience</Heading>
+                                <Heading fontSize='2xl' className='mt-4' color={color}>Work Experience</Heading>
                                 {
                                     Object.entries(workTitles).map((element, index) => {
                                         return (
@@ -146,7 +147,7 @@ const Theme2 = (props) => {
                         {
                             !checkAward &&
                             <Box id='award-area'>
-                                <Heading fontSize='2xl' className='mt-4'>Awards & Achievement</Heading>
+                                <Heading fontSize='2xl' className='mt-4' color={color}>Awards & Achievement</Heading>
                                 <Box className='mt-1'>
                                     {
                                         awards.split(',').map((element, index) => {

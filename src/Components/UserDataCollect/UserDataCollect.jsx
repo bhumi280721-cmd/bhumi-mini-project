@@ -418,7 +418,7 @@ const UserDataCollect = () => {
               Projects
             </Heading>
             <Switch
-              defaultChecked={true}
+              isChecked={!checkProj}
               onChange={() => setCheckProj(!checkProj)}
               colorScheme="teal"
             />
@@ -447,7 +447,7 @@ const UserDataCollect = () => {
               Work Experience
             </Heading>
             <Switch
-              defaultChecked={true}
+              isChecked={!checkWork}
               onChange={() => setCheckWork(!checkWork)}
               colorScheme="teal"
             />
@@ -476,7 +476,7 @@ const UserDataCollect = () => {
               Awards & Achievement
             </Heading>
             <Switch
-              defaultChecked={true}
+              isChecked={!checkAward}
               onChange={() => setCheckAward(!checkAward)}
               colorScheme="teal"
             />

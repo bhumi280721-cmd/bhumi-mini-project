@@ -7,9 +7,10 @@ import { BsFillTelephoneFill } from 'react-icons/bs'
 import ResumeContext from '../../Context/ResumeContext'
 
 const Theme1 = (props) => {
-    const { checkProj, checkWork, checkAward } = useContext(ResumeContext)
-    const { themeData, componentRef } = props;
-    const { name, profile, address, phone, email, skill } = themeData.personalData;
+    const { checkProj, checkWork, checkAward, accentColor: ctxColor } = useContext(ResumeContext)
+    const { themeData, componentRef, accentColor: propColor } = props;
+    const color = propColor || ctxColor || '#319795';
+    const { name, profile, address, phone, email, skill, summary } = themeData.personalData;
     const { projectTitles, projectDesc } = themeData.projectData;
     const { educationTitles, educationDesc } = themeData.educationData;
     const { workTitles, workDesc } = themeData.workData;
@@ -28,13 +29,23 @@ const Theme1 = (props) => {
                             <span className='mx-2'><GrMail className='d-inline mx-1' />{email}</span>|
                             <span className='mx-2'><BsFillTelephoneFill className='d-inline mx-1' />{phone}</span>
                         </Text>
-                        <Heading as='h3' size='md' className='mt-1 mb-2'>
+                        <Heading as='h3' size='md' className='mt-1 mb-2' color={color}>
                             {profile}
                         </Heading>
                     </header>
+                    {summary && (
+                        <section id="summary" className='my-2'>
+                            <Heading _dark={{ color: 'gray.800' }} bg={`${color}22`} borderLeft={`4px solid ${color}`} color={color} as='h3' size='md' px={20} py={2}>
+                                PROFESSIONAL SUMMARY
+                            </Heading>
+                            <Box className='basic-set'>
+                                <Text fontSize='sm'>{summary}</Text>
+                            </Box>
+                        </section>
+                    )}
                     {/* Skills Part  */}
                     <section id="skills" className='my-2'>
-                        <Heading _dark={{ color: 'gray.800' }} bg={'#D2E4E1'} as='h3' size='md' px={20} py={2}>
+                        <Heading _dark={{ color: 'gray.800' }} bg={`${color}22`} borderLeft={`4px solid ${color}`} color={color} as='h3' size='md' px={20} py={2}>
                             TECHNICAL SKILLS
                         </Heading>
 
@@ -51,7 +62,7 @@ const Theme1 = (props) => {
                     {
                         !checkProj &&
                         <section id="projects" className='my-2'>
-                            <Heading _dark={{ color: 'gray.800' }} bg={'#D2E4E1'} as='h3' size='md' px={20} py={2}>
+                            <Heading _dark={{ color: 'gray.800' }} bg={`${color}22`} borderLeft={`4px solid ${color}`} color={color} as='h3' size='md' px={20} py={2}>
                                 PROJECTS
                             </Heading>
 
@@ -83,7 +94,7 @@ const Theme1 = (props) => {
                     {/* Education Part  */}
 
                     <section id="education" className='my-2'>
-                        <Heading _dark={{ color: 'gray.800' }} bg={'#D2E4E1'} as='h3' size='md' px={20} py={2}>
+                        <Heading _dark={{ color: 'gray.800' }} bg={`${color}22`} borderLeft={`4px solid ${color}`} color={color} as='h3' size='md' px={20} py={2}>
                             EDUCATION
                         </Heading>
 
@@ -115,7 +126,7 @@ const Theme1 = (props) => {
                     {
                         !checkWork &&
                         <section id="experience" className='my-2'>
-                            <Heading _dark={{ color: 'gray.800' }} bg={'#D2E4E1'} as='h3' size='md' px={20} py={2}>
+                            <Heading _dark={{ color: 'gray.800' }} bg={`${color}22`} borderLeft={`4px solid ${color}`} color={color} as='h3' size='md' px={20} py={2}>
                                 WORK EXPERIENCE
                             </Heading>
 
@@ -147,7 +158,7 @@ const Theme1 = (props) => {
                     {
                         !checkAward &&
                         <section id="awards" className='my-2'>
-                            <Heading _dark={{ color: 'gray.800' }} bg={'#D2E4E1'} as='h3' size='md' px={20} py={2}>
+                            <Heading _dark={{ color: 'gray.800' }} bg={`${color}22`} borderLeft={`4px solid ${color}`} color={color} as='h3' size='md' px={20} py={2}>
                                 AWARDS & ACHIEVEMENTS
                             </Heading>
 

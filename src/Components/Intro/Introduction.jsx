@@ -1,132 +1,212 @@
-import { Flex, Container, Heading, Stack, Text, Button, Box } from '@chakra-ui/react';
-import './introduction.css';
-import homeLogo from './../../Assets/home-logo.png'
-import { Image } from '@chakra-ui/react'
-import { useContext } from 'react';
-import ResumeContext from '../../Context/ResumeContext';
-import ThemeTemplateData from '../../db/ThemeTemplateData';
-import { Helmet } from 'react-helmet';
+import {
+  Flex,
+  Container,
+  Heading,
+  Stack,
+  Text,
+  Button,
+  Box,
+  HStack,
+  SimpleGrid,
+  useColorModeValue,
+} from "@chakra-ui/react";
+import "./introduction.css";
+import homeLogo from "./../../Assets/home-logo.png";
+import { Image } from "@chakra-ui/react";
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import ResumeContext from "../../Context/ResumeContext";
+import ThemeTemplateData from "../../db/ThemeTemplateData";
+import { getPersonaForTemplate } from "../../db/samplePersonas";
+import { renderThemeComponent, ScaledResumeSheet } from "../../Pages/ChooseTemplate/ChooseTemplate";
+import { Helmet } from "react-helmet";
 
 export default function Introduction() {
-    const { selectBtn, setSelectBtn, setCurrentTheme, showComponent, setShowComponent } = useContext(ResumeContext);
+  const navigate = useNavigate();
+  const { selectBtn, setCurrentTheme, showComponent, setShowComponent, themeData, setThemeData } =
+    useContext(ResumeContext);
 
-    const handleSelectTemplate = () => {
-        setSelectBtn(!selectBtn)
+  const pageBg = useColorModeValue("#fafafa", "gray.900");
+  const mutedText = useColorModeValue("gray.600", "gray.400");
+  const featuredTemplates = ThemeTemplateData.slice(0, 6);
+
+  const handleUseFeatured = (tpl) => {
+    if (themeData?.personalData?.name === "Your Name") {
+      const persona = getPersonaForTemplate(tpl.personaIndex || 0);
+      if (persona) {
+        const { personaLabel, industry, id, ...resumeFields } = persona;
+        localStorage.setItem("userData", JSON.stringify(resumeFields));
+        setThemeData(resumeFields);
+      }
     }
+    setCurrentTheme(tpl.id);
+    setShowComponent(true);
+  };
 
-    const showTheme = (e) => {
-        setShowComponent(!showComponent)
-        setCurrentTheme(e.target.id)
-    }
+  const showTheme = (e) => {
+    setShowComponent(!showComponent);
+    setCurrentTheme(e.target.id);
+  };
 
+  return (
+    <Box bg={pageBg}>
+      <Helmet>
+        <title>IMUHB - Resume Builder</title>
+        <meta
+          name="description"
+          content="Build a resume on IMUHB. Fill out your details, choose a layout, and export a print-ready PDF."
+        />
+        <meta
+          name="keywords"
+          content="IMUHB, resume builder, resume templates, cv maker, download resume"
+        />
+        <meta name="robots" content="index,follow" />
+        <meta property="og:type" content="website" />
+      </Helmet>
 
-    return (
-        <>
-            <Helmet>
-                <title>Resume Builder - Create Your Resume in Minutes</title>
-                <meta name="description" content="Build your professional resume in minutes using our easy-to-use online resume builder. Choose from a variety of templates and customize your resume to land your dream job. Get started now!" />
-                <meta name="keywords" content="resume builder, online resume builder, professional resume, resume templates, resume designs, resume generator, resume creator, resume maker, build resume, create resume, download resume" />
-                <meta name="robots" content="index,follow" />
-                <meta name="author" content="Hardik Desai" />
-                <meta property="og:image" content="https://avatars.githubusercontent.com/u/87645745?v=4" />
-                <meta property="og:url" content="https://quick-resume.netlify.app/about" />
-                <meta property="og:type" content="website" />
-            </Helmet>
+      <Container
+        py={{ base: 8, md: 14 }}
+        justifyContent="space-between"
+        flexDirection={{ base: "column", md: "row" }}
+        display="flex"
+        alignItems="center"
+        maxW="1280px"
+        gap={10}
+      >
+        <Stack
+          width={{ base: "100%", md: "48%" }}
+          textAlign={{ base: "center", md: "left" }}
+          align={{ base: "center", md: "flex-start" }}
+          spacing={6}
+        >
+          {selectBtn ? (
+            <>
+              <Heading
+                fontWeight={700}
+                fontSize={{ base: "3xl", sm: "4xl", md: "5xl" }}
+                lineHeight="1.12"
+                letterSpacing="-0.03em"
+              >
+                Your resume, cleanly formatted in minutes.
+              </Heading>
 
-            <Container my={{ base: 1.5, md: 16 }} justifyContent={'space-between'} flexDirection={{ base: 'column', md: 'row', sm: 'column' }} display={'flex'} alignItems={'center'} maxW={'7xl'}>
-                <Stack
-                    width={{ base: '95%', md: '47%' }}
-                    textAlign={'center'}
-                    align={'center'}
-                    spacing={{ base: 8, md: 10 }}
-                    py={{ base: 1.5, md: 10, sm: '14' }}>
+              <Text color={mutedText} maxW="lg" fontSize="md" lineHeight="1.6">
+                Fill out your background once, switch between single-column and two-column layouts anytime, and save a crisp PDF.
+              </Text>
 
-                    {
-                        selectBtn
-                            ?
-                            <>
-                                <Heading
-                                    fontWeight={600}
-                                    fontSize={{ base: '3xl', sm: '4xl', md: '6xl' }}
-                                    lineHeight={'110%'}>
-                                    Your resume in three{' '}
-                                    <Text as={'span'} color={'#38B2AC'}>
-                                        easy {' '}
-                                    </Text>
-                                    steps
-                                </Heading>
+              <HStack spacing={3} pt={1} flexWrap="wrap" justify={{ base: "center", md: "flex-start" }}>
+                <Button
+                  onClick={() => navigate("/questionnaire")}
+                  borderRadius="md"
+                  px={6}
+                  bg="gray.900"
+                  color="white"
+                  _hover={{ bg: "gray.700" }}
+                >
+                  Fill Resume Form
+                </Button>
+                <Button
+                  onClick={() => navigate("/templates")}
+                  borderRadius="md"
+                  px={6}
+                  variant="outline"
+                >
+                  Browse Templates
+                </Button>
+              </HStack>
+            </>
+          ) : (
+            <Heading
+              textAlign={{ base: "center", md: "start" }}
+              fontWeight={700}
+              fontSize={{ base: "3xl", sm: "4xl", md: "5xl" }}
+              lineHeight="1.12"
+            >
+              Select a template
+            </Heading>
+          )}
+        </Stack>
 
-                                <Text color={'gray.500'} maxW={'3xl'}>
-                                    Resume builder tools that assemble well-formatted resume. Through a resume builder, you can create a professional-looking resume in a few easy steps. This resume builder offer different template options, so you can select the template that best fits your needs and style.
-                                </Text>
+        {selectBtn ? (
+          <Box maxW={{ base: "320px", md: "420px" }}>
+            <Image src={homeLogo} alt="Resume illustration" />
+          </Box>
+        ) : (
+          <Box maxW={{ base: "100%", md: "61%" }} className="templatesList">
+            {ThemeTemplateData.map((item, index) => (
+              <div key={index} className="template" onClick={showTheme}>
+                <img id={item.id} src={item.imageSrc} alt={item.imageAlt} />
+              </div>
+            ))}
+          </Box>
+        )}
+      </Container>
 
-                                <Flex _dark={{ color: 'gray.50' }} textAlign={'start'} flexDirection={'column'} w={'full'}>
-                                    <Box className='Bullet_Points'>
-                                        <Button>1</Button>
-                                        <Text _dark={{ color: "gray.400" }} color={'gray.900'} fontSize={'xl'}>
-                                            Select a template from our collection.
-                                        </Text>
-                                    </Box>
-                                    <Box className='Bullet_Points'>
-                                        <Button>2</Button>
-                                        <Text _dark={{ color: "gray.400" }} color={'gray.900'} fontSize={'xl'}>
-                                            Build you resume using our easy to use resume builder.
-                                        </Text>
-                                    </Box>
-                                    <Box className='Bullet_Points'>
-                                        <Button>3</Button>
-                                        <Text _dark={{ color: "gray.400" }} color={'gray.900'} fontSize={'xl'}>
-                                            Download your resume.
-                                        </Text>
-                                    </Box>
-                                </Flex>
-                            </>
-                            :
-                            <Heading
-                                m={'1.5'}
-                                textAlign={{ base: 'center', md: 'start' }}
-                                fontWeight={600}
-                                fontSize={{ base: '3xl', sm: '4xl', md: '6xl' }}
-                                lineHeight={'110%'}>
-                                Select a {' '}
-                                <Text as={'span'} color={'#38B2AC'}>
-                                    Template {' '}
-                                </Text>
-                                from the list
-                            </Heading>
-                    }
-                </Stack>
+      {/* Featured Templates Section */}
+      <Container maxW="1280px" pb={16} pt={4}>
+        <Flex justify="space-between" align="baseline" mb={6} flexWrap="wrap" gap={3}>
+          <Box>
+            <Heading size="md" fontWeight="700" letterSpacing="-0.01em">
+              Featured Templates
+            </Heading>
+            <Text color={mutedText} fontSize="sm">
+              Pick a starting layout and customize colors or content in the editor.
+            </Text>
+          </Box>
+          <Button size="sm" variant="link" color="gray.700" onClick={() => navigate("/templates")}>
+            All templates →
+          </Button>
+        </Flex>
 
-                {
-                    selectBtn ?
-                        <Stack>
-                            <Image src={homeLogo} alt='home logo' my={'4'} />
-                            <Button
-                                onClick={handleSelectTemplate}
-                                rounded={'full'}
-                                px={6}
-                                className='mb-4'
-                                colorScheme={'teal'}
-                                bg={'#38B2AC'}
-                                _hover={{ bg: '#319795' }}>
-                                Select Template
-                            </Button>
-                        </Stack>
-                        :
-                        <>
-                            <Box maxW={{ base: '100%', md: '61%' }} className="templatesList">
-                                {
-                                    ThemeTemplateData.map((item, index) => {
-                                        return <div key={index} className="template" onClick={showTheme}>
-                                            <img id={item.id} src={item.imageSrc} alt={item.imageAlt} />
-                                        </div>
-                                    })
-                                }
-                            </Box>
-                        </>
-                }
-            </Container>
-        </>
-
-    );
+        <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} spacing={7}>
+          {featuredTemplates.map((tpl) => {
+            const persona = getPersonaForTemplate(tpl.personaIndex || 0);
+            return (
+              <Box key={tpl.id}>
+                <Box className="zety-paper-mat">
+                  <ScaledResumeSheet>
+                    {renderThemeComponent(tpl.id, persona, tpl.defaultColor)}
+                  </ScaledResumeSheet>
+                  <Box className="zety-preview-overlay">
+                    <Button
+                      size="sm"
+                      bg="white"
+                      color="gray.900"
+                      _hover={{ bg: "gray.100" }}
+                      onClick={() => navigate("/templates")}
+                    >
+                      Customize
+                    </Button>
+                    <Button
+                      size="sm"
+                      bg="gray.900"
+                      color="white"
+                      _hover={{ bg: "gray.700" }}
+                      onClick={() => handleUseFeatured(tpl)}
+                    >
+                      Use template
+                    </Button>
+                  </Box>
+                </Box>
+                <Flex justify="space-between" align="baseline" pt={2.5} px={0.5}>
+                  <Box>
+                    <Text fontSize="sm" fontWeight="600">
+                      {tpl.name}
+                    </Text>
+                    <Text fontSize="xs" color={mutedText}>
+                      {tpl.columns === 1 ? "1-column" : "2-column"}
+                      {tpl.hasPhoto ? " · Photo" : ""} · {tpl.style}
+                    </Text>
+                  </Box>
+                  <Button size="xs" variant="outline" onClick={() => handleUseFeatured(tpl)}>
+                    Select
+                  </Button>
+                </Flex>
+              </Box>
+            );
+          })}
+        </SimpleGrid>
+      </Container>
+    </Box>
+  );
 }

@@ -40,8 +40,8 @@ export default function Footer() {
                 spacing={4}
                 justify={{ base: 'center', md: 'space-between' }}
                 align={{ base: 'center', md: 'center' }}>
-                <Image style={{ height: '44px' }} src={logo} alt="logo" />
-                <Text>© 2023 Resume Builder, All rights reserved</Text>
+                <Image style={{ height: '44px' }} src={logo} alt="IMUHB logo" />
+                <Text>© 2023 IMUHB, All rights reserved</Text>
                 <Stack direction={'row'} spacing={6}>
                     <SocialButton label={'Github'} href={'https://github.com/imhardikdesai'}>
                         <FaGithub />
